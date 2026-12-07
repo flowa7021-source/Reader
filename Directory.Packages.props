@@ -29,6 +29,11 @@
   <ItemGroup Label="DocumentEngines">
     <PackageVersion Include="PDFiumCore" Version="146.0.7678.1" />
     <PackageVersion Include="PdfPig" Version="0.1.10" />
+    <!-- 3.1.12 — ПОСЛЕДНЯЯ версия без build-time лицензионного гейта SixLabors. С 3.2.0 таргет
+         SixLabors_ValidateLicense падает в Release без $(SixLaborsLicenseKey)/sixlabors.lic. У 3.1.x
+         ветки нет исправленной версии (3.1.12 — последняя), поэтому 6 advisory (GHSA-j3p4/j9gm/jjfr/
+         v76p/gwg2/wmxv) закрыты только в лицензируемых 3.2+/4.x. Решение (лицензия vs suppress) — за
+         мейнтейнером; см. запись в ROADMAP. -->
     <PackageVersion Include="SixLabors.ImageSharp" Version="3.1.12" />
     <PackageVersion Include="VersOne.Epub" Version="3.3.4" />
   </ItemGroup>
@@ -36,10 +41,12 @@
   <!-- HTML/CSS визуальный рендер EPUB/FB2/MOBI (Вектор 2): pure-managed конвейер
        AngleSharp (HTML5+CSS parse) → layout → SixLabors.ImageSharp.Drawing + Fonts (raster) → BGRA32.
        Без нативных зависимостей → проверяемо на Linux/CI (в отличие от SkiaSharp). ImageSharp.Drawing
-       тянет SixLabors.ImageSharp транзитивно — проект ссылается на него прямо (версия 3.1.12 выше,
-       пропатчена против NU1903/NU1902), поэтому уязвимая 3.1.6 не подтягивается. -->
+       2.1.5 требует SixLabors.ImageSharp >= 3.1.6 (без верхней границы); центральная версия ImageSharp
+       (DocumentEngines) держится на 3.1.12 из-за лицензионного гейта 3.2+ (см. там).
+       AngleSharp 1.11.1 (последняя 1.x) закрывает GHSA-pgww-w46g-26qg; AngleSharp.Css 1.0.0-beta.144
+       допускает AngleSharp [1.0.0, 2.0.0), поэтому остаётся совместимой. -->
   <ItemGroup Label="HtmlRendering">
-    <PackageVersion Include="AngleSharp" Version="1.1.2" />
+    <PackageVersion Include="AngleSharp" Version="1.11.1" />
     <PackageVersion Include="AngleSharp.Css" Version="1.0.0-beta.144" />
     <PackageVersion Include="SixLabors.ImageSharp.Drawing" Version="2.1.5" />
   </ItemGroup>
@@ -59,7 +66,10 @@
 
   <ItemGroup Label="StorageAndSerialization">
     <!-- System.Text.Json — часть .NET 9+ runtime, явный PackageReference не нужен (NU1510). -->
-    <PackageVersion Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+    <!-- 9.0.23 (servicing): Microsoft.Data.Sqlite.Core здесь поднимает floor на SQLitePCLRaw.* до
+         2.1.13 (в 9.0.0 был 2.1.10), что закрывает CVE бандла SQLite GHSA-2m69-gcr7-jv3q (fix в 2.1.11).
+         В 9.0.x только servicing-правки, API стабилен. -->
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="9.0.23" />
   </ItemGroup>
 
   <ItemGroup Label="DocumentConversion">
@@ -70,7 +80,9 @@
 
   <ItemGroup Label="Crypto">
     <PackageVersion Include="BouncyCastle.Cryptography" Version="2.5.0" />
-    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="9.0.0" />
+    <!-- 9.0.23 (servicing): закрывает GHSA-846f-f764-76mx (high) и GHSA-2fmv-rv2c-59x7 (moderate),
+         которыми помечена 9.0.0. В пределах 9.0.x — только security/servicing, API не меняется. -->
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="9.0.23" />
   </ItemGroup>
 
   <!-- DPAPI для хранения лицензии/триала (Windows-only). Microsoft.Win32.Registry пакетом
