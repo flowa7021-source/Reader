@@ -291,6 +291,23 @@ Acceptance: окно открывает выбранный PDF, скроллит
 > Q-F13 (watermark) и Q-F14 (колонтитулы) вычеркнуты из freeze-листа альфы
 > ниже — функционально доступны end-to-end (cross-platform layer + Windows
 > dialogs build-verified; manual smoke на Windows-стенде ещё не пройден).
+>
+> Обновление (2026-12-07, после merge PR #97–#148): **таблица §4.0 — исторический
+> снимок Phase 1; живой статус теперь в [`ROADMAP.md`](ROADMAP.md) + `CHANGELOG.md`
+> `[Unreleased]`.** Phase 1 фактически закрыта: S8 OCR — модели бандлятся офлайн-инсталлятором
+> (см. [`docs/RELEASE.md`](docs/RELEASE.md)); S12 — PDF→DOCX готов (inline text-editor остаётся
+> Phase 2+); S13 — инсталлятор собран (офлайн-пакет с OCR-моделями по tier'ам, бренд-иконка,
+> GPL DjVu вынесен в отдельный инсталлятор), остаётся внешняя EV-подпись + ISCC-прогон на
+> Windows-стенде. Phase 2 далеко продвинута (46 записей в CHANGELOG `[Unreleased]`): подписи
+> (PAdES-B валидация), redaction (координатный + find-and-redact), OCG-слои (чтение/видимость/
+> rename/delete), watermark, колонтитулы, Bates, merge/split/extract/insert/crop, метаданные
+> (/Info + Custom + XMP), page labels, initial view, вложения (/EmbeddedFiles), sanitize (JS/actions),
+> named destinations, fonts, links, rich outline, output intents, preflight, открытие защищённых
+> паролем PDF, печать (Ctrl+P). **Все 6 форматов (PDF/DjVu/Image/EPUB/FB2/MOBI) рендерятся
+> визуально** — EPUB/FB2/MOBI через pure-managed `Foliant.Rendering.Html` (см.
+> [`docs/HTML_RENDERER.md`](docs/HTML_RENDERER.md)). Движок устойчив к malformed/враждебным файлам
+> (depth-guards + fuzz-корпус). Encryption-write (Q-F30/F31) и PDF/A-валидация (Q-F-PdfA) — пока
+> port+stub, реальная реализация Phase 3.
 
 **Корневое наблюдение (обновлено):** мета-первопричина прошлого («код без среды сборки») устранена — кросс-платформенный слой собирается и тестируется на Linux до коммита, поэтому логика и VM покрыты тестами и валидируются. WPF-интеграции (рендер непрерывного/2-страничного режима, полоса миниатюр с drag-and-drop) теперь реализованы. Оставшийся риск сместился в **нетестируемую здесь зону**: нативные ресурсы (OCR-модели), упаковка (`.iss`, EV-подпись). Их ядра готовы; нужен проход на Windows-стенде (build+manual smoke по `tests/manual/RELEASE_SMOKE.md`).
 

@@ -9,7 +9,11 @@
 **Лицензионная модель:** Open-core (MIT для ядра, proprietary для Pro-функций)
 **Бизнес-модель:** Freemium (база бесплатно, Pro по разовой лицензии)
 
-**Статус:** Концепт v0.2 — все 68 + 1 стратегических вопросов закрыты. Готов к Фазе 0 (подготовка).
+**Статус (2026-12-07):** Phase 1 (Альфа) фактически завершена, Phase 2 (Бета) далеко продвинута (merge PR #97–#148). Концепт v0.2 (68 + 1 стратегических вопросов) остаётся основой проекта.
+
+> **Это табло фиксирует концепт, решения, риски и фазы — не пооперационный прогресс.**
+> Живой статус реализации — в [`ROADMAP.md`](ROADMAP.md) (волны Phase 2) и `CHANGELOG.md` (`[Unreleased]`).
+> Уже поставлено из того, что ниже отмечено как Phase 2/3/«заморожено»: аннотации (11 типов) + native /Annots + FDF/XFDF/JSON (Q-F16/F17), watermark/колонтитулы/Bates/crop/merge/split/extract/insert, redaction (Q-F32: координатный + find-and-redact), цифровые подписи — просмотр + PAdES-B валидация (Q-F25/F26 частично), OCG-слои (Q-F8: чтение/видимость/rename/delete), метаданные /Info+Custom+XMP, page labels, initial view, вложения, sanitize JS/actions, named destinations, fonts, links, rich outline, output intents, preflight, открытие защищённых паролем PDF, печать, визуальный рендер **всех** форматов (EPUB/FB2/MOBI — через `Foliant.Rendering.Html`). **Ещё port+stub (реальная реализация — Phase 3):** шифрование PDF-записи + permissions (Q-F30/F31), валидация PDF/A (Q-A10). **Не начато:** inline-редактор с reflow (Q-F5–F7/F9), XFA (Q-F22), LibreOffice-плагин (Q-F28), ГОСТ-подписи, PDF/UA, PDF/X, ARM64.
 
 ---
 
