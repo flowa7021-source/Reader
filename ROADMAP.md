@@ -118,6 +118,7 @@
 | 5 | F1-справка in-app | новый `HelpService` + WebView2 over docs/ | ⛔ MainWindow/Strings |
 | 6 | ~~CI-gate на `CS0535` (interface drift)~~ — **✅ merged #99** | `.github/workflows/verify.yml` | ✅ done |
 | 7 | Pre-push checklist из DEV_RETROSPECTIVE §3 как Husky.Net hook | `tools/`, `.husky/` | ✅ pure tooling |
+| 8 | **Known debt: ImageSharp CVE** — 3.1.12 держится как последняя версия без build-time лицензионного гейта SixLabors (3.2.0+ роняет Release без ключа); её 6 advisory (GHSA-j3p4/j9gm/jjfr/v76p/gwg2/wmxv) закрыты только в лицензируемых 3.2+/4.x и **временно/обратимо подавлены** через `NuGetAuditSuppress`. Решение владельца: (а) лицензия SixLabors 3.2+ (free-tier покрывает OSS/<$1M/частных лиц, нужен лишь ключ + CI-secret) ИЛИ (б) миграция с ImageSharp. Снять suppress по факту решения. | `Directory.Build.props`, `Directory.Packages.props` | ⚠️ требует решения владельца |
 
 ---
 

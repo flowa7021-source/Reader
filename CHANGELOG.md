@@ -8,6 +8,21 @@
 ## [Unreleased]
 
 ### Security
+- **NuGetAudit: подняты 3 уязвимых пакета, 6 license-walled advisory ImageSharp подавлены точечно**
+  (dep-hygiene, разблокировка красного CI). Live-база advisory пометила свежими уязвимостями пакеты,
+  давно пришедшие в main, из-за чего сборка под `-warnaserror` (NU1902/NU1903) перестала проходить.
+  Подняты (реальные фиксы, код не менялся): `AngleSharp` 1.1.2 → **1.11.1** (GHSA-pgww-w46g-26qg;
+  `AngleSharp.Css` 1.0.0-beta.144 допускает `[1.0.0, 2.0.0)` — совместима, 97 рендер-тестов зелены),
+  `Microsoft.Data.Sqlite` 9.0.0 → **9.0.23** (поднимает транзитивный `SQLitePCLRaw.*` 2.1.10 → 2.1.13,
+  закрывая CVE бандла SQLite GHSA-2m69-gcr7-jv3q), `System.Security.Cryptography.Pkcs` 9.0.0 → **9.0.23**
+  (GHSA-846f-f764-76mx high + GHSA-2fmv-rv2c-59x7 moderate). `SixLabors.ImageSharp` **остаётся на 3.1.12**:
+  это последняя версия без build-time лицензионного гейта SixLabors (3.2.0+ роняет Release без
+  `$(SixLaborsLicenseKey)`/`sixlabors.lic`), а в 3.1.x ветке нет исправленной версии — её 6 advisory
+  закрыты только в лицензируемых 3.2+/4.x. Поэтому они **временно и обратимо** подавлены через
+  `NuGetAuditSuppress` (ровно 6 GHSA, не blanket-off) в `Directory.Build.props`; снимается при решении о
+  лицензии 3.2+ либо миграции с ImageSharp (см. ROADMAP → «Known debt: ImageSharp»). Остаточный риск
+  ограничен (desktop-ридер, файлы по выбору пользователя). Все затронутые тест-проекты зелёные
+  (Html 97, Infra 262, Pdf 745, Epub 51, Fb2 55, Mobi 32, Image 23).
 - **Depth-guard HTML-layout против deep-DOM StackOverflow** (Вектор 3, PR-3c) — **исправление реального
   DoS**. Взаимно-рекурсивный обход DOM в общем `LayoutEngine` (`Foliant.Rendering.Html`:
   `LayoutChildren`/`LayoutBlock`/`GatherInline`) не имел предела глубины: патологически вложенный HTML

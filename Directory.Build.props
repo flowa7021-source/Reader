@@ -38,4 +38,23 @@
     <PackageReference Include="Roslynator.Formatting.Analyzers" PrivateAssets="all" />
   </ItemGroup>
 
+  <!-- ВРЕМЕННОЕ подавление NuGetAudit по SixLabors.ImageSharp 3.1.12.
+       Причина: 3.1.12 — последняя версия без build-time лицензионного гейта SixLabors (с 3.2.0 таргет
+       SixLabors_ValidateLicense роняет Release-сборку без $(SixLaborsLicenseKey)/sixlabors.lic). У 3.1.x
+       ветки нет исправленной версии (3.1.12 — последняя в ней), т.е. эти 6 advisory закрыты ТОЛЬКО в
+       лицензируемых 3.2+/4.x. Подавление — точечное (ровно эти 6 GHSA), обратимое и временное: снимается,
+       как только по ImageSharp будет принято решение (лицензия 3.2+ ИЛИ миграция с ImageSharp).
+       Остаточный риск ограничен: это desktop-ридер, открывающий файлы по выбору пользователя, не сервер.
+       Трекинг: ROADMAP.md → «Known debt: ImageSharp». Advisory: Image-движок (декод PNG/JPEG/BMP/TIFF/GIF)
+       и растр HTML-рендера. Остальные пакеты (AngleSharp, Microsoft.Data.Sqlite, Crypto.Pkcs) ПОДНЯТЫ,
+       не подавлены. -->
+  <ItemGroup Label="NuGetAuditSuppress-ImageSharp">
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j3p4-wp97-rph4" /> <!-- high -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j9gm-c75j-xc9q" /> <!-- high -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-jjfr-hcj7-qf5w" /> <!-- high -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-v76p-62qx-wwq2" /> <!-- high -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-gwg2-r3hj-4w44" /> <!-- moderate -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-wmxv-xphr-5c9g" /> <!-- moderate -->
+  </ItemGroup>
+
 </Project>
